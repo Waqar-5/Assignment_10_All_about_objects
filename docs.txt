@@ -1,0 +1,111 @@
+part 1
+
+Objects are collections of key-value pairs; created using object literals (var obj = {}) or constructors.
+
+Access properties using dot notation (obj.key) or bracket notation (obj["key"]).
+
+Add properties: obj.newKey = value or obj["newKey"] = value.
+
+Delete properties: delete obj.key or delete obj["key"].
+
+Objects can have methods (functions as values); this refers to the object itself.
+
+Nested objects allow hierarchical data (obj.address.city).
+
+Loop through properties using for...in for dynamic access, counting, or copying.
+
+Check if a property exists using the in operator.
+
+Count properties by iterating over keys.
+
+Extract keys into an array for reference (keysArray.push(key)).
+
+Copy objects manually with a loop or using Object.assign() / spread operator { ...obj }.
+
+Best practices: use const for objects you don’t want to reassign, handle nested objects carefully, and avoid for...in for arrays.
+
+
+Part 2 # constructor
+Always use this to assign properties inside the constructor.
+
+Use new to create objects from a constructor.
+
+Inside a constructor, this refers to the new object being created.
+
+Without this, the properties would not attach to the object.
+
+new creates a new empty object and binds it to this.
+
+If you call the function without new, this may refer to window (in browsers) or undefined (in strict mode).
+
+
+this is required to assign properties to the object.
+
+new is required to create a proper object using the constructor.
+
+Using || allows you to set a default if the value is falsy (undefined, null, 0, etc.).
+
+Most developers use this for optional parameters.
+
+Properties can be added dynamically.
+
+Useful for enhancing objects without modifying the constructor.
+
+
+This is called composition: one object contains another object.
+
+Helps organize complex objects.
+
+instanceof verifies the constructor of an object.
+
+Important for type-checking in JavaScript.
+Returning an object explicitly overrides this.
+
+Returning primitives does not override this.
+You can store objects in arrays for easy iteration.
+
+Common in list-based data structures or CRUD apps.
+
+
+prototype is used to add methods or properties only once and share them with all objects.
+
+Saves memory compared to defining functions inside constructor.
+
+All objects created from Person can access .greet() using inheritance.
+
+✔ Added Person constructor
+
+✔ Used prototype to add greet() method
+
+✔ Created object p1 with values
+
+✔ Logged to ensure code is working
+
+✔ Prototype saves memory by sharing the method across all objects
+
+
+Methods added using prototype are not copied to each object.
+
+Instead, they are shared from one place in memory.
+
+That’s why p1.greet === p2.greet returns true.
+
+This improves memory efficiency and performance.
+
+prototype allows adding shared properties and methods for all objects.
+
+Person.prototype.species = "Human" → only one copy in memory, shared by all.
+
+hasOwnProperty('species') → returns false because it's not inside the object, it's on prototype.
+
+Saves memory compared to adding inside constructor (this.species).
+
+You can override a prototype method only for one object by redefining it.
+
+Example: p1.greet = function(){...} → this creates a new method only inside p1.
+
+Other objects like p2 still use the prototype version.
+
+p1.greet === p2.greet → returns false, showing they are different.
+
+This is called method overriding at the instance level.
